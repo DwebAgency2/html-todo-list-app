@@ -16,3 +16,221 @@ body {
   align-items: center;
   padding: 40px 20px;
 }
+
+.container {
+  background: #fff;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0,0.1);
+  padding: 20px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.heading-text{
+  font-size: 1.8rem;
+  color: #2563EB;
+}
+
+#theme-toggle{
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: #1f2937;
+  transition: transform 0.2s ease;
+}
+
+#theme-toggle:hover {
+  transform: rotate(20deg);
+}
+
+.task-input {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.task-input input,
+.task-input select {
+  flex: 1;
+  padding: 10px 20px;
+  border: 1px solid #d1d6db;
+  border-radius: 9px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-input input:focus,
+.task-input select:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235,0.2);
+}
+
+#add-btn{
+  background-color: #2563EB;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+#add-btn:hover{
+  background-color: #1e40af;
+  transform: translateY(-2px);
+}
+
+#add-btn:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+  .task-input {
+    flex-direction: column;
+  }
+
+  #add-btn {
+    width: 100%;
+  }
+}
+
+
+/* 8️⃣ FILTER BUTTONS */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filters button {
+  background-color: #E5E7EB; /* light gray background */
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  color: #1F2937;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.filters button:hover {
+  background-color: #2563EB;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.filters button.active {
+  background-color: #2563EB;
+  color: white;
+}
+
+@media (max-width: 480px) {
+  .filters {
+    flex-wrap: wrap;
+  }
+
+  .filters button {
+    flex: 1;
+  }
+}
+
+
+/* 9️⃣ TASK LIST CONTAINER */
+#task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+
+/* 🔟 TASK ITEM STYLE */
+.task-item {
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.task-item:hover {
+  transform: translateY(-2px);
+  background-color: #f3f4f6;
+}
+
+
+
+.task-check {
+  width: 18px;
+  height: 18px;
+  accent-color: #10B981; /* mint green */
+  cursor: pointer;
+}
+
+.task-info {
+  flex: 1;
+  margin-left: 10px;
+}
+
+.task-text {
+  font-size: 1rem;
+  color: #1F2937;
+  word-break: break-word;
+}
+
+.task-meta {
+  font-size: 0.8rem;
+  color: #6B7280;
+}
+
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.task-actions button {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.3s ease;
+}
+
+.edit-btn:hover {
+  color: #2563EB;
+  transform: scale(1.2);
+}
+
+.delete-btn:hover {
+  color: #DC2626; /* red for delete */
+  transform: scale(1.2);
+}
+
+
+/* ✅ COMPLETED TASK STATE */
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: #9CA3AF;
+}
+
+.task-item.completed {
+  opacity: 0.7;
+}
