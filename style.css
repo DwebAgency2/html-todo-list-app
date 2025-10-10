@@ -108,14 +108,14 @@ header{
 
 
 /* 8️⃣ FILTER BUTTONS */
-.filters {
+#filters {
   display: flex;
   justify-content: center;
   gap: 10px;
   margin-bottom: 20px;
 }
 
-.filters button {
+#filters button {
   background-color: #E5E7EB; /* light gray background */
   border: none;
   padding: 8px 16px;
@@ -126,23 +126,23 @@ header{
   transition: background 0.3s ease, transform 0.2s ease;
 }
 
-.filters button:hover {
+#filters button:hover {
   background-color: #2563EB;
   color: #fff;
   transform: translateY(-2px);
 }
 
-.filters button.active {
+#filters button.active {
   background-color: #2563EB;
   color: white;
 }
 
 @media (max-width: 480px) {
-  .filters {
+  #filters {
     flex-wrap: wrap;
   }
 
-  .filters button {
+  #filters button {
     flex: 1;
   }
 }
