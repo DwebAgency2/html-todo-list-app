@@ -1,110 +1,93 @@
 document.addEventListener("DOMContentLoaded", () => {
   const taskInput = document.getElementById("task-input");
+
   const dueDate = document.getElementById("due-date");
+
   const dueTime = document.getElementById("due-time");
+
   const priority = document.getElementById("priority");
+
   const addBtn = document.getElementById("add-btn");
+
   const filters = document.getElementById("filters");
+
   const taskList = document.getElementById("task-list");
+
   const taskCounter = document.getElementById("task-counter");
 
-  let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+  const themeToggle = document.getElementById('theme-toggle');
 
-  addBtn.addEventListener("click", addTask);
+  
+  //add event listern to the add button
 
-  function addTask() {
-    const text = taskInput.value.trim();
-    const date = dueDate.value;
-    const time = dueTime ? dueTime.value : "";
-    const priorityLevel = priority.value;
+  addBtn.addEventListener("click", function() {
+    //we read what the user typed in the box
+    const taskText =taskInput.value.trim();
 
-    if (text === "") {
+    if(taskText === ""){
       alert("Please enter a task");
       return;
     }
 
-    const newTask = {
-      id: Date.now(),
-      text,
-      date,
-      time,
-      priority: priorityLevel,
-      completed: false,
-    };
+    //Create a new list item to add the task
+    const li = document.createElement("li");
 
-    tasks.push(newTask);
-    saveAndRender();
+    //this adds the classlist .task-item found in css
+    li.classList.add("task-item")
 
-    taskInput.value = "";
-    dueDate.value = "";
-    if (dueTime) dueTime.value = "";
-    priority.value = "low";
-  }
+    //this will create a div to style the list item
+    const taskInfo = document.createElement("div");
 
-  function saveAndRender() {
-    localStorage.setItem("tasks", JSON.stringify(tasks));
-    renderTasks();
-  }
+    //this will add the classlist .task-info found in css
+    taskInfo.classList.add("task-info");
 
-  function renderTasks(filter = "all") {
-    taskList.innerHTML = "";
+    //creating a checkbox
 
-    let filteredTasks = tasks;
-    if (filter === "active") filteredTasks = tasks.filter((t) => !t.completed);
-    if (filter === "completed") filteredTasks = tasks.filter((t) => t.completed);
+    const checkbox = document.createElement.apply("input");
 
-    filteredTasks.forEach((task) => {
-      const li = document.createElement("li");
-      li.className = "task-item";
-      if (task.completed) li.classList.add("completed");
+    checkbox.type = "checkbox";
+    checkbox.classList.add("task-checkbox");
 
-      li.innerHTML = `
-        <input type="checkbox" class="task-check" ${
-          task.completed ? "checked" : ""
-        } data-id="${task.id}">
-        <div class="task-info">
-          <p class="task-text">${task.text}</p>
-          <small class="task-meta">
-            ${task.date ? `📅 ${task.date}` : ""}
-            ${task.time ? `⏰ ${task.time}` : ""}
-            ${task.duration ? `• ⏳ ${task.duration} min` : ""}
-            ${task.priority ? `• ⚡ ${task.priority}` : ""}
-          </small>
-        </div>
-        <div class="task-actions">
-          <button class="edit-btn" data-id="${task.id}">✏️</button>
-          <button class="delete-btn" data-id="${task.id}">🗑️</button>
-        </div>
-      `;
+    //this will create another div to style the div of the li text
+    const taskTexDiv = document.createElement("div");
 
-      taskList.appendChild(li);
+    //this will add the classlist .task-text found in css
+    taskTexDiv.classList.add("task-text");
+
+    //this will render the text div on the broswer
+    taskTexDiv.textContent = taskText;
+
+    //this will append the taskinfo div to the tasktext div
+
+    taskInfo.appendChild(taskTexDiv)
+
+    //creating a delete button
+
+    const taskActions = document.createElement("div");
+
+    taskActions.classList.add("task-actions")
+
+    const deleteBtn = document.createElement("button")
+
+    deleteBtn.classList.add("delete-btn")
+
+    deleteBtn.textContent = "🗑️"
+
+
+    deleteBtn.addEventListener("click", function() {
+      taskList.removeChild(li);
     });
-  }
 
-  // ✅ Checkbox toggle
-  taskList.addEventListener("change", (e) => {
-    if (e.target.classList.contains("task-check")) {
-      const id = Number(e.target.dataset.id);
-      const task = tasks.find((t) => t.id === id);
-      task.completed = e.target.checked;
-      saveAndRender();
-    }
-  });
+    taskActions.appendChild(deleteBtn);
+    li.appendChild(taskInfo);
+    li.appendChild(taskActions);
+    taskList.appendChild(li);
 
-  // ✅ Filters
-  filters.addEventListener("click", (e) => {
-    if (!e.target.matches("button")) return;
 
-    document
-      .querySelectorAll("#filters button")
-      .forEach((btn) => btn.classList.remove("active"));
 
-    e.target.classList.add("active");
+    
 
-    const filterType = e.target.dataset.filter;
-    renderTasks(filterType);
-  });
-
-  // ✅ Initial render
-  renderTasks();
+    //this will clear the input field
+    taskInput.value = "";
+  })
 });

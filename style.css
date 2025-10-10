@@ -170,11 +170,28 @@ header{
   transition: background 0.3s ease, transform 0.2s ease;
 }
 
+.task-info {
+  flex: 1;
+  margin-left: 10px;
+}
+
+
+.task-text {
+  font-size: 1.2rem;
+  color: #1F2937;
+  word-break: break-word;
+}
+
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+}
+
 .task-item:hover {
   transform: translateY(-2px);
   background-color: #f3f4f6;
 }
-
 
 
 .task-check {
@@ -182,17 +199,6 @@ header{
   height: 18px;
   accent-color: #10B981; /* mint green */
   cursor: pointer;
-}
-
-.task-info {
-  flex: 1;
-  margin-left: 10px;
-}
-
-.task-text {
-  font-size: 1rem;
-  color: #1F2937;
-  word-break: break-word;
 }
 
 .task-meta {
